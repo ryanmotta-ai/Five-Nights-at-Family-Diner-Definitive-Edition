@@ -134,6 +134,7 @@
         .ns-btn.unlocked { border-color: #444; color: #bbb; cursor: pointer; }
         .ns-btn.unlocked:hover { background: rgba(255,255,255,0.05); border-color: #888; color: #fff; padding-left: 20px; }
         .ns-btn.current { border-color: #a93226; color: #a93226; }
+        .ns-btn:disabled { opacity: 0.3; }
 
         /* --- ANIMATRÔNICO DO MENU (CSS PURE) --- */
         .menu-right { flex: 1; position: relative; display: flex; justify-content: center; align-items: center; opacity: 0.3; filter: grayscale(0.5) contrast(1.2); }
@@ -234,7 +235,7 @@
         .btn-game { width: 100%; padding: 15px 0; font-family: inherit; font-weight: bold; font-size: 16px; cursor: pointer; border: 2px solid #000; border-radius: 4px; text-transform: uppercase; transition: all 0.1s; display: flex; align-items: center; justify-content: center; gap: 10px; text-shadow: 1px 1px 0 #000; }
         .btn-door { background: #922b21; color: #ccc; box-shadow: inset 0 3px 5px rgba(255,255,255,0.1), 0 3px 0 #641e16; }
         .btn-door.active { background: #27ae60; box-shadow: inset 0 0 15px #000; color: #fff; text-shadow: 0 0 5px #fff; }
-        .btn-light { background: #f1c40f; color: #333; box-shadow: inset 0 3px 5px rgba(255,255,255,0.4), 0 3px 0 #b7950b; }
+        .btn-light { background: #f1c40f; color: #333; box-shadow: inset 0 3px 5px rgba(255,255,255,0.4), 0 3px 0 #b7950b; touch-action: none; }
 
         /* HUD */
         .hud-bottom-left { position: absolute; bottom: 20px; left: 18%; text-align: left; z-index: 20; }
@@ -271,7 +272,7 @@
         #enemy-right .e-body { background: #4e3200; width: 85%; }
 
         /* --- MONITOR / CÂMERAS --- */
-        .monitor-trigger { position: absolute; bottom: 20px; right: 18%; width: 250px; height: 50px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; transition: background 0.2s; z-index: 20; text-transform: uppercase; letter-spacing: 2px; }
+        .monitor-trigger { position: absolute; bottom: 20px; right: 18%; width: 250px; height: 50px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit; font-size: 18px; transition: background 0.2s; z-index: 20; text-transform: uppercase; letter-spacing: 2px; }
         .monitor-trigger:hover { background: rgba(255, 255, 255, 0.1); }
         #monitor-screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #111; z-index: 50; display: none; flex-direction: column; }
         .camera-feed { flex: 1; background: #000; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; border-bottom: 4px solid #333; transition: filter 0.2s; }
@@ -302,7 +303,7 @@
 
         .map-you { position: absolute; bottom: 10px; left: 150px; width: 80px; height: 40px; border: 2px dashed #c0392b; color: #c0392b; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; background: rgba(192, 57, 43, 0.1); }
         .map-you::after { content: "YOU"; animation: blink 1s infinite; }
-        .close-monitor-btn { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: 300px; height: 40px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: bold; letter-spacing: 2px; }
+        .close-monitor-btn { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: 300px; height: 40px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: bold; letter-spacing: 2px; }
         .close-monitor-btn:hover { background: rgba(255,255,255,0.2); }
 
         /* Visuais de Câmera */
@@ -319,12 +320,13 @@
         .cs-fred .cs-ear.l { left: -10px; } .cs-fred .cs-ear.r { right: -10px; }
         .cs-fred .cs-hat { width: 50px; height: 40px; background: #0a0a0a; position: absolute; top: -40px; left: 50%; transform: translateX(-50%); }
         
-        .pos-left { left: 30%; transform: scale(0.6) translateY(20px); }
-        .pos-right { right: 30%; transform: scale(0.6) translateY(20px); }
-        .pos-center { left: 50%; transform: translateX(-50%) scale(0.5) translateY(10px); }
-        .pos-close { transform: scale(1.2); bottom: -40px; } 
-        .pos-stage-l { left: 25%; bottom: 30%; transform: scale(0.7); }
-        .pos-stage-r { right: 25%; bottom: 30%; transform: scale(0.7); }
+        /* Posição via `translate`/`scale` (e não `transform`), senão a animação static-twitch sobrescreve. */
+        .pos-left { left: 30%; scale: 0.6; translate: 0 20px; }
+        .pos-right { right: 38%; scale: 0.6; translate: 0 20px; }
+        .pos-center { left: 50%; scale: 0.5; translate: 0 10px; }
+        .pos-close { scale: 1.6; translate: 0 40px; }
+        .pos-stage-l { left: 25%; bottom: 30%; scale: 0.7; }
+        .pos-stage-r { right: 42%; bottom: 30%; scale: 0.7; }
         @keyframes static-twitch { 0%, 90% { opacity: 0.8; transform: skewX(0); } 92% { opacity: 0.4; transform: skewX(2deg); } 94% { opacity: 0.8; transform: skewX(-2deg); } 96% { opacity: 0.2; transform: skewX(0); } 100% { opacity: 0.8; } }
 
         /* Cenários 3D CSS */
@@ -333,13 +335,13 @@
         .r-curtain { position: absolute; top: 0; width: 30%; height: 100%; background: repeating-linear-gradient(90deg, #4a235a 0px, #2c1038 20px, #4a235a 40px); box-shadow: 10px 0 30px #000; }
         .r-curtain.l { left: 0; transform: skewY(10deg); } .r-curtain.r { right: 0; transform: skewY(-10deg); }
         .r-stage-floor { position: absolute; bottom: 0; left: 10%; width: 80%; height: 30%; background: repeating-linear-gradient(90deg, #3e2723 0px, #211512 20px); transform: perspective(300px) rotateX(20deg); }
-        .r-dining { background: #0a0a0a; perspective: 500px; }
+        .r-dining { background: radial-gradient(ellipse 70% 45% at 50% 40%, #5a5a5a 0%, #0a0a0a 100%); perspective: 500px; }
         .r-dining-floor { position: absolute; bottom: 0; width: 100%; height: 50%; background: repeating-linear-gradient(45deg, #eee 0px, #eee 20px, #222 20px, #222 40px); transform: rotateX(40deg); opacity: 0.3; }
         .r-table { position: absolute; width: 100px; height: 40px; background: #eee; border-radius: 50%; box-shadow: 0 20px 20px #000; top: 50%; left: 20%; } .r-table:nth-child(2) { left: 60%; top: 40%; transform: scale(0.8); } .r-table:nth-child(3) { left: 40%; top: 60%; transform: scale(1.2); }
         .r-hall { background: #000; perspective: 300px; display: flex; justify-content: center; }
-        .r-hall-wall { position: absolute; top: 0; height: 100%; width: 40%; background: linear-gradient(to bottom, #111, #222); border: 1px solid #333; }
+        .r-hall-wall { position: absolute; top: 0; height: 100%; width: 40%; background: linear-gradient(to bottom, #1a1a1a, #3a3a3a); border: 1px solid #333; }
         .r-hall-wall.l { left: 0; transform: rotateY(45deg); transform-origin: left; } .r-hall-wall.r { right: 0; transform: rotateY(-45deg); transform-origin: right; }
-        .r-hall-end { position: absolute; width: 20%; height: 60%; background: #050505; top: 20%; box-shadow: 0 0 50px #000; }
+        .r-hall-end { position: absolute; width: 20%; height: 60%; background: #6a6a6a; top: 20%; box-shadow: 0 0 50px #000; }
         .r-parts { background: #111; }
         .r-shelf { position: absolute; width: 80px; height: 10px; background: #333; left: 10%; top: 30%; box-shadow: 0 5px 10px #000; } .r-shelf:nth-child(2) { top: 50%; } .r-shelf:nth-child(3) { top: 70%; }
         .r-head-prop { position: absolute; width: 20px; height: 25px; background: #222; border-radius: 40%; left: 15%; top: 22%; }
@@ -428,7 +430,7 @@
         <div class="cn-actions">
             <button class="cn-btn start" onclick="startCustomGame()">START</button>
             <button class="cn-btn" onclick="backToMenu()">BACK</button>
-            <button class="cn-btn ai" id="ai-challenge-btn" onclick="generateAIChallenge()">✨ DESAFIO IA</button>
+            <button class="cn-btn ai" id="ai-challenge-btn" onclick="generateChallenge()">✨ DESAFIO SURPRESA</button>
         </div>
         <div id="cn-description" style="color: #888; margin-bottom: 20px; font-size: 14px; max-width: 400px; text-align: center; min-height: 40px;"></div>
     </div>
@@ -485,7 +487,7 @@
                 <div class="metal-door" id="door-left"></div>
                 <div class="control-panel">
                     <button class="btn-game btn-door" onclick="toggleDoor('left')">PORTA</button>
-                    <button class="btn-game btn-light" onmousedown="toggleLight('left', true)" onmouseup="toggleLight('left', false)" onmouseleave="toggleLight('left', false)">LUZ</button>
+                    <button class="btn-game btn-light" onpointerdown="toggleLight('left', true)" onpointerup="toggleLight('left', false)" onpointerleave="toggleLight('left', false)" onpointercancel="toggleLight('left', false)">LUZ</button>
                 </div>
             </div>
 
@@ -499,7 +501,7 @@
                 <div class="metal-door" id="door-right"></div>
                 <div class="control-panel">
                     <button class="btn-game btn-door" onclick="toggleDoor('right')">PORTA</button>
-                    <button class="btn-game btn-light" onmousedown="toggleLight('right', true)" onmouseup="toggleLight('right', false)" onmouseleave="toggleLight('right', false)">LUZ</button>
+                    <button class="btn-game btn-light" onpointerdown="toggleLight('right', true)" onpointerup="toggleLight('right', false)" onpointerleave="toggleLight('right', false)" onpointercancel="toggleLight('right', false)">LUZ</button>
                 </div>
             </div>
 
@@ -515,9 +517,9 @@
                 <div class="usage-indicator">Uso: <span id="usage-bars">|</span></div>
             </div>
 
-            <div class="monitor-trigger" onclick="toggleMonitor()">
+            <button class="monitor-trigger" onclick="toggleMonitor()">
                 <span id="monitor-text">ABRIR MONITOR</span>
-            </div>
+            </button>
         </div>
 
         <div id="phone-overlay">
@@ -535,52 +537,99 @@
             
             <div class="cam-map-container">
                 <div class="map-you"></div>
-                <button id="cam-1a" class="cam-btn active" onclick="switchCam('1A', 'PALCO PRINCIPAL')">CAM 1A<br>Palco</button>
-                <button id="cam-1b" class="cam-btn" onclick="switchCam('1B', 'SALA DE JANTAR')">CAM 1B<br>Jantar</button>
-                <button id="cam-1c" class="cam-btn" onclick="switchCam('1C', 'BASTIDORES')">CAM 1C<br>Backstage</button>
-                <button id="cam-5" class="cam-btn" onclick="switchCam('5', 'DEPÓSITO')">CAM 5<br>Depósito</button>
-                <button id="cam-6" class="cam-btn" onclick="switchCam('6', 'COZINHA')">CAM 6<br>Cozinha</button>
-                <button id="cam-3" class="cam-btn" onclick="switchCam('3', 'DISPENSA')">CAM 3<br>Dispensa</button>
-                <button id="cam-2a" class="cam-btn" onclick="switchCam('2A', 'CORREDOR OESTE')">CAM 2A<br>W. Hall</button>
-                <button id="cam-2b" class="cam-btn" onclick="switchCam('2B', 'CANTO OESTE')">CAM 2B<br>W. Canto</button>
-                <button id="cam-4a" class="cam-btn" onclick="switchCam('4A', 'CORREDOR LESTE')">CAM 4A<br>E. Hall</button>
-                <button id="cam-4b" class="cam-btn" onclick="switchCam('4B', 'CANTO LESTE')">CAM 4B<br>E. Canto</button>
+                <button id="cam-1a" class="cam-btn active" onclick="switchCam('1A')">CAM 1A<br>Palco</button>
+                <button id="cam-1b" class="cam-btn" onclick="switchCam('1B')">CAM 1B<br>Jantar</button>
+                <button id="cam-1c" class="cam-btn" onclick="switchCam('1C')">CAM 1C<br>Backstage</button>
+                <button id="cam-5" class="cam-btn" onclick="switchCam('5')">CAM 5<br>Depósito</button>
+                <button id="cam-6" class="cam-btn" onclick="switchCam('6')">CAM 6<br>Cozinha</button>
+                <button id="cam-3" class="cam-btn" onclick="switchCam('3')">CAM 3<br>Despensa</button>
+                <button id="cam-2a" class="cam-btn" onclick="switchCam('2A')">CAM 2A<br>W. Hall</button>
+                <button id="cam-2b" class="cam-btn" onclick="switchCam('2B')">CAM 2B<br>W. Canto</button>
+                <button id="cam-4a" class="cam-btn" onclick="switchCam('4A')">CAM 4A<br>E. Hall</button>
+                <button id="cam-4b" class="cam-btn" onclick="switchCam('4B')">CAM 4B<br>E. Canto</button>
             </div>
 
-            <div class="close-monitor-btn" onclick="toggleMonitor()">
+            <button class="close-monitor-btn" onclick="toggleMonitor()">
                 ▼ FECHAR MONITOR ▼
-            </div>
+            </button>
         </div>
     </div>
 
     <!-- LOGIC -->
     <script>
-        const apiKey = ""; // API Key placeholder
+        // --- CONSTANTES ---
+        const SAVE_KEY = 'fnaf_origins_night'; // mesma chave da v3.5: saves antigos continuam valendo
+        const MAX_NIGHT = 5;
+        const MAX_LEVEL = 20;
+        const NIGHT_LENGTH_MS = 250000;    // 12 AM -> 6 AM em ~4min10s (igual à v3.5: +0.08 a cada 200ms)
+        const POWER_DRAIN_PER_SEC = 0.175; // por barra de uso (igual à v3.5: 0.035 a cada 200ms)
+        const AT_DOOR = 9;                 // a partir daqui a luz revela o animatrônico
+        const DOOR = 10;                   // a partir daqui ele tenta entrar
+
+        // Dificuldade das noites da história (0 = desligado)
+        const STORY_DIFFICULTY = {
+            1: { springbonnie: 2,  fredbear: 0 },
+            2: { springbonnie: 5,  fredbear: 3 },
+            3: { springbonnie: 8,  fredbear: 6 },
+            4: { springbonnie: 12, fredbear: 10 },
+            5: { springbonnie: 16, fredbear: 14 }
+        };
+
+        // Comportamento de cada animatrônico
+        const ANIMATRONICS = {
+            springbonnie: { side: 'left',  displayName: 'SPRINGBONNIE', scareColor: '#b8860b', moveBonus: 2,  monitorBonus: 0, resetTo: 1, attackAfter: 14 },
+            fredbear:     { side: 'right', displayName: 'FREDBEAR',     scareColor: '#e67e22', moveBonus: -1, monitorBonus: 8, resetTo: 6, attackAfter: 15 }
+        };
+        const SIDE_TO_ANIM = { left: 'springbonnie', right: 'fredbear' };
+
+        // Fonte única dos nomes das câmeras (antes ficavam duplicados no HTML e eram lidos do texto do botão)
+        const CAMERAS = {
+            '1A': 'PALCO PRINCIPAL', '1B': 'SALA DE JANTAR', '1C': 'BASTIDORES',
+            '5': 'DEPÓSITO', '6': 'COZINHA', '3': 'DESPENSA',
+            '2A': 'CORREDOR OESTE', '2B': 'CANTO OESTE',
+            '4A': 'CORREDOR LESTE', '4B': 'CANTO LESTE'
+        };
+
+        // Desafios do botão "✨ DESAFIO SURPRESA" (gerados localmente, funciona offline)
+        const CHALLENGES = [
+            { title: 'Turno do Coelho', description: 'O Springbonnie está inquieto esta noite. O urso mal saiu do palco.', springbonnie: 18, fredbear: 3 },
+            { title: 'Não Olhe Pra Ele', description: 'Fredbear acordou de mau humor e odeia ser observado. Use o monitor o mínimo possível.', springbonnie: 4, fredbear: 17 },
+            { title: 'Golden Days', description: 'Os dois trajes dourados, lado a lado, como nos velhos tempos.', springbonnie: 10, fredbear: 10 },
+            { title: 'Travas Frouxas', description: 'As molas rangem a noite toda. Ninguém sabe quem aparece primeiro.', springbonnie: 14, fredbear: 12 },
+            { title: 'Plantão Silencioso', description: 'Uma noite tranquila... tranquila demais. Bom pra treinar.', springbonnie: 5, fredbear: 2 },
+            { title: 'Hora do Show', description: 'O palco está vazio antes da meia-noite. Eles querem plateia.', springbonnie: 16, fredbear: 16 },
+            { title: 'Desligue o Monitor', description: 'Fredbear em fúria, coelho preguiçoso. Cada câmera aberta é um passo dele.', springbonnie: 2, fredbear: 20 },
+            { title: '20/20', description: 'Sem regras. Sem piedade. Boa sorte.', springbonnie: 20, fredbear: 20 }
+        ];
 
         // --- ESTADO DO JOGO ---
         const state = {
-            currentNight: 1, 
-            isCustomNight: false, 
+            currentNight: 1,
+            isCustomNight: false,
             power: 100,
-            time: 0, 
+            time: 0,
             usage: 1,
             doors: { left: false, right: false },
             lights: { left: false, right: false },
             monitor: false,
-            currentCam: '1A', 
+            currentCam: '1A',
             animatronics: {
-                springbonnie: { location: 0, difficulty: 0 }, 
+                springbonnie: { location: 0, difficulty: 0 },
                 fredbear: { location: 0, difficulty: 0 }
             },
             gameOver: false,
             gameStarted: false,
             menuLoop: null,
             gameLoop: null,
-            aiLoop: null
+            aiLoop: null,
+            lastTick: 0,
+            phoneTimers: [],
+            signalTimer: null,
+            lastChallenge: -1
         };
 
         const cnLevels = { springbonnie: 0, fredbear: 0 };
-        let els = {}; 
+        let els = {};
 
         // --- SCRIPTS DO PHONE GUY ---
         const phoneScripts = {
@@ -591,57 +640,79 @@
             5: [ { text: "(Silêncio profundo...)", delay: 3000 }, { text: "IT'S ME.", delay: 1000 }, { text: "(Fita termina abruptamente)", delay: 2000 } ]
         };
 
+        // --- SAVE (localStorage pode lançar exceção em modo privado, file:// ou iframe sandbox) ---
+        function readSavedNight() {
+            try {
+                const n = parseInt(localStorage.getItem(SAVE_KEY), 10);
+                return Number.isInteger(n) ? Math.min(Math.max(n, 1), MAX_NIGHT) : 1;
+            } catch (e) {
+                return 1;
+            }
+        }
+
+        // Só avança: rejogar uma noite antiga não pode apagar o progresso.
+        function saveUnlockedNight(n) {
+            const night = Math.min(n, MAX_NIGHT);
+            if (night <= readSavedNight()) return;
+            try { localStorage.setItem(SAVE_KEY, String(night)); } catch (e) { /* sem save, o jogo segue */ }
+        }
+
+        function clampLevel(value) {
+            const n = parseInt(value, 10);
+            return Number.isFinite(n) ? Math.min(Math.max(n, 0), MAX_LEVEL) : 0;
+        }
+
         // --- INICIALIZAÇÃO ---
         function initDOM() {
+            const byId = (id) => document.getElementById(id);
             els = {
-                doorLeft: document.getElementById('door-left'),
-                doorRight: document.getElementById('door-right'),
-                battery: document.getElementById('battery'),
-                usage: document.getElementById('usage-bars'),
-                clock: document.getElementById('clock'),
-                office: document.getElementById('office'),
-                monitor: document.getElementById('monitor-screen'),
-                enemyLeft: document.getElementById('enemy-left'),
-                enemyRight: document.getElementById('enemy-right'),
-                camContent: document.getElementById('cam-content'),
-                camNameDisplay: document.getElementById('cam-name-display'),
-                mainMenu: document.getElementById('main-menu'),
-                gameContainer: document.getElementById('game-container'),
-                nightIndicator: document.getElementById('night-indicator'),
-                phoneOverlay: document.getElementById('phone-overlay'),
-                phoneText: document.getElementById('phone-subtitles'),
-                nightSelectScreen: document.getElementById('night-select-screen'),
-                customNightScreen: document.getElementById('custom-night-screen'),
-                dustContainer: document.getElementById('dust-container'),
-                camVisualsLayer: document.getElementById('cam-visuals-layer'),
-                winScreen: document.getElementById('night-end-screen'),
-                jumpscare: document.getElementById('jumpscare'),
-                gameOver: document.getElementById('game-over')
+                doorLeft: byId('door-left'),
+                doorRight: byId('door-right'),
+                battery: byId('battery'),
+                usage: byId('usage-bars'),
+                clock: byId('clock'),
+                office: byId('office'),
+                monitor: byId('monitor-screen'),
+                camFeed: byId('cam-feed'),
+                camContent: byId('cam-content'),
+                camNameDisplay: byId('cam-name-display'),
+                mainMenu: byId('main-menu'),
+                gameContainer: byId('game-container'),
+                nightIndicator: byId('night-indicator'),
+                phoneOverlay: byId('phone-overlay'),
+                phoneText: byId('phone-subtitles'),
+                nightSelectScreen: byId('night-select-screen'),
+                customNightScreen: byId('custom-night-screen'),
+                dustContainer: byId('dust-container'),
+                camVisualsLayer: byId('cam-visuals-layer'),
+                winScreen: byId('night-end-screen'),
+                jumpscare: byId('jumpscare'),
+                gameOver: byId('game-over')
             };
-            
-            if(els.dustContainer) {
-                for(let i=0; i<10; i++) {
-                    let d = document.createElement('div');
-                    d.className = 'dust-particle';
-                    d.style.left = Math.random()*100 + '%'; d.style.top = Math.random()*100 + '%'; d.style.animationDelay = Math.random()*5 + 's';
-                    els.dustContainer.appendChild(d);
-                }
+            els.enemy = { left: byId('enemy-left'), right: byId('enemy-right') };
+            els.doorHole = { left: document.querySelector('.door-area.left .door-hole'), right: document.querySelector('.door-area.right .door-hole') };
+            els.doorBtn = { left: document.querySelector('.door-area.left .btn-door'), right: document.querySelector('.door-area.right .btn-door') };
+
+            const missing = Object.keys(els).filter(k => !els[k]);
+            if (missing.length) console.error('Elementos não encontrados no HTML:', missing);
+
+            for (let i = 0; i < 10; i++) {
+                const d = document.createElement('div');
+                d.className = 'dust-particle';
+                d.style.left = Math.random() * 100 + '%'; d.style.top = Math.random() * 100 + '%'; d.style.animationDelay = Math.random() * 5 + 's';
+                els.dustContainer.appendChild(d);
             }
 
-            const savedNight = localStorage.getItem('fnaf_origins_night');
-            if (savedNight) state.currentNight = parseInt(savedNight);
-            
             startMenuAnim();
         }
-        window.onload = initDOM;
+        document.addEventListener('DOMContentLoaded', initDOM);
 
         // --- MENU ---
         function startMenuAnim() {
+            const eyes = [document.getElementById('menu-eye-l'), document.getElementById('menu-eye-r')];
             state.menuLoop = setInterval(() => {
-                if(state.gameStarted) { clearInterval(state.menuLoop); return; }
-                const rand = Math.random();
-                const eyes = [document.getElementById('menu-eye-l'), document.getElementById('menu-eye-r')];
-                if (rand > 0.95) { 
+                if (state.gameStarted) { clearInterval(state.menuLoop); return; }
+                if (Math.random() > 0.95) {
                     eyes.forEach(e => e.style.opacity = 0);
                     setTimeout(() => eyes.forEach(e => e.style.opacity = 1), 100);
                 }
@@ -649,142 +720,117 @@
         }
 
         function openNightSelect() {
-            if (!els.nightSelectScreen) return;
             els.mainMenu.style.display = 'none';
             els.nightSelectScreen.style.display = 'flex';
-            const saved = localStorage.getItem('fnaf_origins_night');
-            const maxNight = saved ? parseInt(saved) : 1;
-            for (let i = 1; i <= 5; i++) {
+            const maxNight = readSavedNight();
+            for (let i = 1; i <= MAX_NIGHT; i++) {
                 const btn = document.getElementById('ns-' + i);
-                if (btn) {
-                    btn.className = 'ns-btn'; 
-                    if (i <= maxNight) {
-                        btn.classList.add('unlocked'); btn.disabled = false;
-                        if (i === maxNight) btn.classList.add('current'); 
-                    } else {
-                        btn.classList.add('locked'); btn.disabled = true; btn.style.opacity = 0.3; 
-                    }
-                }
+                if (!btn) continue;
+                const unlocked = i <= maxNight;
+                btn.disabled = !unlocked;
+                btn.classList.toggle('unlocked', unlocked);
+                btn.classList.toggle('current', i === maxNight);
             }
         }
 
         function selectNight(n) {
-            if (!els.nightSelectScreen) return;
-            const saved = localStorage.getItem('fnaf_origins_night');
-            const maxNight = saved ? parseInt(saved) : 1;
-            if (n <= maxNight) {
-                state.currentNight = n;
-                state.isCustomNight = false;
-                els.nightSelectScreen.style.display = 'none';
-                startGame(false); 
-            }
+            if (n <= readSavedNight()) startNight(n);
         }
 
         function backToMenu() {
-            if (els.nightSelectScreen) els.nightSelectScreen.style.display = 'none';
-            if (els.customNightScreen) els.customNightScreen.style.display = 'none';
-            if (els.mainMenu) els.mainMenu.style.display = 'flex';
+            els.nightSelectScreen.style.display = 'none';
+            els.customNightScreen.style.display = 'none';
+            els.mainMenu.style.display = 'flex';
         }
 
         function openCustomNight() {
-            if (!els.customNightScreen) return;
             els.mainMenu.style.display = 'none';
             els.customNightScreen.style.display = 'flex';
         }
 
         function updateCnValue(anim, val) {
-            val = parseInt(val);
-            if (val < 0) val = 0; if (val > 20) val = 20;
+            val = clampLevel(val); // protege contra NaN/valores fora de 0–20
             cnLevels[anim] = val;
-            const display = document.getElementById(anim === 'springbonnie' ? 'val-spring' : 'val-fred');
-            if (display) display.innerText = val;
-            const total = cnLevels.springbonnie + cnLevels.fredbear;
-            const pts = document.getElementById('cn-points');
-            if (pts) pts.innerText = total * 10;
+            const short = anim === 'springbonnie' ? 'spring' : 'fred';
+            document.getElementById('val-' + short).innerText = val;
+            document.getElementById('slider-' + short).value = val;
+            document.getElementById('cn-points').innerText = (cnLevels.springbonnie + cnLevels.fredbear) * 10;
         }
 
-        async function generateAIChallenge() {
+        // Antes chamava a API do Gemini direto do navegador com uma chave vazia: fora do
+        // Gemini Canvas sempre falhava, e uma chave real ficaria exposta no código-fonte.
+        function generateChallenge() {
+            let i;
+            do { i = Math.floor(Math.random() * CHALLENGES.length); } while (i === state.lastChallenge && CHALLENGES.length > 1);
+            state.lastChallenge = i;
+            const challenge = CHALLENGES[i];
+
+            updateCnValue('springbonnie', challenge.springbonnie);
+            updateCnValue('fredbear', challenge.fredbear);
+
+            // textContent em vez de innerHTML: o texto nunca é interpretado como HTML
             const descEl = document.getElementById('cn-description');
-            const btn = document.getElementById('ai-challenge-btn');
-            if (btn) btn.disabled = true;
-            if (descEl) descEl.innerText = "Contacting the spirits..."; 
-            const prompt = `Crie um desafio para FNAF com Springbonnie e Fredbear. Dificuldade 0-20. JSON: { "title": "Nome (PT)", "description": "Descrição (PT)", "springbonnie": int, "fredbear": int }`;
-            try {
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
-                });
-                if (!response.ok) throw new Error('API Error');
-                const data = await response.json();
-                const challenge = JSON.parse(data.candidates[0].content.parts[0].text);
-                updateCnValue('springbonnie', challenge.springbonnie);
-                updateCnValue('fredbear', challenge.fredbear);
-                document.getElementById('slider-spring').value = challenge.springbonnie;
-                document.getElementById('slider-fred').value = challenge.fredbear;
-                if (descEl) descEl.innerHTML = `<strong style="color:#c0392b">${challenge.title}</strong><br>${challenge.description}`;
-            } catch (e) {
-                console.error(e);
-                if (descEl) descEl.innerText = "Connection failed.";
-            } finally {
-                if (btn) btn.disabled = false;
-            }
+            const title = document.createElement('strong');
+            title.style.color = '#c0392b';
+            title.textContent = challenge.title;
+            descEl.replaceChildren(title, document.createElement('br'), challenge.description);
         }
 
         function startCustomGame() {
             state.isCustomNight = true;
             state.animatronics.springbonnie.difficulty = cnLevels.springbonnie;
             state.animatronics.fredbear.difficulty = cnLevels.fredbear;
-            if (els.customNightScreen) els.customNightScreen.style.display = 'none';
-            startGame(false);
+            beginNight();
         }
 
         // --- CONTROLE DE GAMEPLAY ---
         function stopGameLoops() {
-            if (state.gameLoop) clearInterval(state.gameLoop);
-            if (state.aiLoop) clearInterval(state.aiLoop);
+            clearInterval(state.gameLoop);
+            clearInterval(state.aiLoop);
             state.gameLoop = null;
             state.aiLoop = null;
         }
 
+        // Menu principal: "New Game" começa da Noite 1, "Continue" da maior noite liberada.
         function startGame(newGame) {
-            if (!state.isCustomNight) {
-                if (newGame) state.currentNight = 1;
-                else {
-                    const saved = localStorage.getItem('fnaf_origins_night');
-                    if (saved) state.currentNight = parseInt(saved);
-                }
-                let diffSpring = 0; let diffFred = 0;
-                switch(state.currentNight) {
-                    case 1: diffSpring = 2;  diffFred = 0;  break;
-                    case 2: diffSpring = 5;  diffFred = 3;  break;
-                    case 3: diffSpring = 8;  diffFred = 6;  break;
-                    case 4: diffSpring = 12; diffFred = 10; break;
-                    case 5: diffSpring = 16; diffFred = 14; break;
-                    default: diffSpring = 20; diffFred = 20;
-                }
-                state.animatronics.springbonnie.difficulty = diffSpring;
-                state.animatronics.fredbear.difficulty = diffFred;
-            } 
+            startNight(newGame ? 1 : readSavedNight());
+        }
 
-            if(els.mainMenu) els.mainMenu.style.display = 'none';
-            if(els.gameContainer) els.gameContainer.style.display = 'flex';
-            if(els.nightIndicator) els.nightIndicator.innerText = state.isCustomNight ? "CUSTOM NIGHT" : "Noite " + state.currentNight;
-            
+        function startNight(n) {
+            const night = Math.min(Math.max(n, 1), MAX_NIGHT);
+            state.isCustomNight = false;
+            state.currentNight = night;
+            state.animatronics.springbonnie.difficulty = STORY_DIFFICULTY[night].springbonnie;
+            state.animatronics.fredbear.difficulty = STORY_DIFFICULTY[night].fredbear;
+            beginNight();
+        }
+
+        function beginNight() {
+            if (state.gameStarted) return;
+
+            els.mainMenu.style.display = 'none';
+            els.nightSelectScreen.style.display = 'none';
+            els.customNightScreen.style.display = 'none';
+            els.gameContainer.style.display = 'flex';
+            els.nightIndicator.innerText = state.isCustomNight ? "CUSTOM NIGHT" : "Noite " + state.currentNight;
+
             state.gameStarted = true;
             state.gameOver = false;
             state.power = 100;
             state.time = 0;
-            state.usage = 1;
             state.animatronics.springbonnie.location = 0;
             state.animatronics.fredbear.location = 0;
             state.doors = { left: false, right: false };
             state.lights = { left: false, right: false };
+            state.monitor = false;
 
             // Reset visuais
-            if(els.doorLeft) els.doorLeft.classList.remove('closed');
-            if(els.doorRight) els.doorRight.classList.remove('closed');
-            if(els.office) els.office.style.display = 'block'; 
-            
+            els.doorLeft.classList.remove('closed');
+            els.doorRight.classList.remove('closed');
+            els.office.style.display = 'block';
+            updateUsage();
+            updateBattery();
+
             initGameLoops();
             if (!state.isCustomNight) startPhoneCall(state.currentNight);
         }
@@ -795,38 +841,41 @@
             els.phoneOverlay.style.display = 'flex';
             let totalDelay = 0;
             script.forEach((line) => {
-                setTimeout(() => {
-                    if (state.gameOver) { if(els.phoneOverlay) els.phoneOverlay.style.display = 'none'; return; }
-                    if(els.phoneText) {
-                        els.phoneText.style.opacity = 0;
-                        setTimeout(() => {
-                            if(els.phoneText) {
-                                els.phoneText.innerText = line.text;
-                                els.phoneText.style.opacity = 1;
-                            }
-                        }, 200);
-                    }
+                schedulePhone(() => {
+                    els.phoneText.style.opacity = 0;
+                    schedulePhone(() => {
+                        els.phoneText.innerText = line.text;
+                        els.phoneText.style.opacity = 1;
+                    }, 200);
                 }, totalDelay);
                 totalDelay += line.delay;
             });
-            setTimeout(() => { if(els.phoneOverlay) els.phoneOverlay.style.display = 'none'; }, totalDelay + 2000);
+            schedulePhone(() => { els.phoneOverlay.style.display = 'none'; }, totalDelay + 2000);
+        }
+
+        function schedulePhone(fn, ms) {
+            state.phoneTimers.push(setTimeout(fn, ms));
+        }
+
+        function stopPhoneCall() {
+            state.phoneTimers.forEach(clearTimeout);
+            state.phoneTimers = [];
+            els.phoneOverlay.style.display = 'none';
         }
 
         function toggleDoor(side) {
-            if (state.gameOver || state.power <= 0) return;
+            // Com o monitor levantado não dá pra alcançar o botão (nem pelo teclado)
+            if (state.gameOver || state.power <= 0 || state.monitor) return;
             state.doors[side] = !state.doors[side];
-            
+
             const doorEl = side === 'left' ? els.doorLeft : els.doorRight;
-            const btn = document.querySelector(`.door-area.${side} .btn-door`);
-            if (!doorEl || !btn) return;
+            const btn = els.doorBtn[side];
 
             if (state.doors[side]) {
                 doorEl.classList.add('closed');
                 btn.classList.add('active'); btn.innerText = "ABRIR";
-                if(els.office) {
-                    els.office.style.transform = "translateY(2px)";
-                    setTimeout(() => { if(els.office) els.office.style.transform = "translateY(0)"; }, 50);
-                }
+                els.office.style.transform = "translateY(2px)";
+                setTimeout(() => { els.office.style.transform = "translateY(0)"; }, 50);
             } else {
                 doorEl.classList.remove('closed');
                 btn.classList.remove('active'); btn.innerText = "PORTA";
@@ -836,134 +885,134 @@
 
         function toggleLight(side, active) {
             if (state.gameOver || state.power <= 0) return;
+            if (active && state.monitor) return;
+            if (state.lights[side] === active) return; // pointerleave/keyup repetidos não recalculam nada
             state.lights[side] = active;
-            const hole = side === 'left' ? document.querySelector('.door-area.left .door-hole') : document.querySelector('.door-area.right .door-hole');
-            const enemy = side === 'left' ? els.enemyLeft : els.enemyRight;
-
-            if(!hole || !enemy) return;
-
-            if (active) {
-                hole.style.background = "#eaefff"; 
-                hole.style.boxShadow = "inset 0 0 60px rgba(255,255,255,0.8), 0 0 20px rgba(180, 200, 255, 0.4)";
-                const anim = side === 'left' ? state.animatronics.springbonnie : state.animatronics.fredbear;
-                if (anim.location >= 9) enemy.style.display = 'block'; 
-                else enemy.style.display = 'none';
-            } else {
-                hole.style.background = "#000";
-                hole.style.boxShadow = "none";
-                enemy.style.display = 'none';
-            }
+            refreshDoorView(side);
             updateUsage();
+        }
+
+        // Redesenha luz + inimigo na porta. Chamado ao apertar a luz E a cada passo da IA,
+        // para o inimigo aparecer/sumir mesmo se a luz já estiver acesa.
+        function refreshDoorView(side) {
+            const hole = els.doorHole[side];
+            const enemy = els.enemy[side];
+            const lit = state.lights[side];
+            hole.style.background = lit ? "#eaefff" : "#000";
+            hole.style.boxShadow = lit ? "inset 0 0 60px rgba(255,255,255,0.8), 0 0 20px rgba(180, 200, 255, 0.4)" : "none";
+            const anim = state.animatronics[SIDE_TO_ANIM[side]];
+            enemy.style.display = (lit && anim.location >= AT_DOOR) ? 'block' : 'none';
         }
 
         function toggleMonitor() {
             if (state.gameOver || state.power <= 0) return;
-            if (!els.monitor) return;
             state.monitor = !state.monitor;
             els.monitor.style.display = state.monitor ? 'flex' : 'none';
             if (state.monitor) {
-                triggerCamGlitch();
-                const camId = state.currentCam || '1A';
-                let name = "PALCO PRINCIPAL"; 
-                const btn = document.getElementById('cam-' + camId.toLowerCase());
-                if (btn) {
-                    const rawText = btn.innerText.split('\n')[1] || "SINAL...";
-                    name = rawText.toUpperCase();
-                }
-                switchCam(camId, name);
+                toggleLight('left', false);
+                toggleLight('right', false);
+                switchCam(state.currentCam);
             }
             updateUsage();
         }
 
-        function switchCam(id, name) {
-            if (state.gameOver) return;
-            const feed = document.getElementById('cam-feed');
-            if (feed) {
-                feed.classList.add('signal-lost');
-                setTimeout(() => { if(feed) feed.classList.remove('signal-lost'); }, 150);
-            }
+        function switchCam(id) {
+            if (state.gameOver || !CAMERAS[id]) return;
             state.currentCam = id;
-            if(els.camNameDisplay) els.camNameDisplay.innerText = "CAM " + id + " - " + name;
-            document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
-            const btn = document.getElementById('cam-' + id.toLowerCase());
-            if (btn) btn.classList.add('active');
-            updateCamVisuals(id, name);
+            els.camNameDisplay.innerText = "CAM " + id + " - " + CAMERAS[id];
+            document.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active', b.id === 'cam-' + id.toLowerCase()));
+            updateCamVisuals(id);
+
+            // Um instante "sem sinal" ao trocar de câmera
+            clearTimeout(state.signalTimer);
+            els.camFeed.classList.add('signal-lost');
+            state.signalTimer = setTimeout(() => els.camFeed.classList.remove('signal-lost'), 150);
             triggerCamGlitch();
         }
 
-        function updateCamVisuals(id, name) {
-            if (!els.camContent || state.gameOver) return;
-            const feed = document.getElementById('cam-feed');
-            const contentEl = els.camContent;
-            if(!feed) return;
-
-            feed.className = 'camera-feed'; 
-            contentEl.className = '';
-            contentEl.style.color = '#333';
-            if (els.camVisualsLayer) els.camVisualsLayer.innerHTML = '';
-
-            const isDark = Math.random() > 0.90; 
-            if (isDark) feed.classList.add('cam-dark');
-
-            let content = name;
+        // O que a câmera mostra, a partir só do estado do jogo (sem aleatoriedade).
+        // Também serve para detectar se a cena mudou enquanto o jogador está olhando.
+        function describeCam(id) {
             const sb = state.animatronics.springbonnie.location;
             const fb = state.animatronics.fredbear.location;
+            const silhouettes = [];
+            let content = CAMERAS[id];
+            let color = '#333';
 
-            const renderRoomEnvironment = (roomId, layer) => {
-                let roomHtml = '';
-                if (roomId === '1A') { 
-                    roomHtml = `<div class="room-bg r-stage"></div><div class="r-curtain l"></div><div class="r-curtain r"></div><div class="r-stage-floor"></div>`;
-                } else if (roomId === '1B') { 
-                    roomHtml = `<div class="room-bg r-dining"><div class="r-dining-floor"></div><div class="r-table"></div><div class="r-table"></div><div class="r-table"></div></div>`;
-                } else if (roomId.includes('A')) { 
-                    roomHtml = `<div class="room-bg r-hall"><div class="r-hall-wall l"></div><div class="r-hall-wall r"></div><div class="r-hall-end"></div></div>`;
-                } else if (roomId === '5') { 
-                    roomHtml = `<div class="room-bg r-parts"><div class="r-shelf"></div><div class="r-shelf"></div><div class="r-head-prop"></div></div>`;
-                }
-                if(roomHtml) {
-                    const roomEl = document.createElement('div');
-                    roomEl.style.position = 'absolute'; roomEl.style.width = '100%'; roomEl.style.height = '100%'; roomEl.style.zIndex = '0';
-                    roomEl.innerHTML = roomHtml;
-                    layer.appendChild(roomEl);
-                }
-            };
-
-            if (els.camVisualsLayer) renderRoomEnvironment(id, els.camVisualsLayer);
-
-            const addSilhouette = (type, posClass) => {
-                if (!els.camVisualsLayer) return;
-                const el = document.createElement('div');
-                el.className = `cam-silhouette cs-${type === 'springbonnie' ? 'spring' : 'fred'} ${posClass}`;
-                el.innerHTML = `<div class="cs-head"><div class="cs-ear l"></div><div class="cs-ear r"></div><div class="cs-hat"></div></div><div class="cs-body"></div>`;
-                els.camVisualsLayer.appendChild(el);
-            };
-
-            if (id === '6') { 
-                content = "- AUDIO ONLY -\n(CAMERA DISABLED)"; contentEl.style.color = "#888";
-            } else if (id === '1A') { 
-                if (sb === 0 && fb === 0) { content = "PALCO"; addSilhouette('springbonnie', 'pos-stage-l'); addSilhouette('fredbear', 'pos-stage-r'); }
-                else if (sb === 0) { content = "PALCO"; addSilhouette('springbonnie', 'pos-center'); }
-                else if (fb === 0) { content = "PALCO"; addSilhouette('fredbear', 'pos-center'); }
+            if (id === '6') {
+                content = "- AUDIO ONLY -\n(CAMERA DISABLED)"; color = "#888";
+            } else if (id === '1A') {
+                if (sb === 0 && fb === 0) { content = "PALCO"; silhouettes.push(['springbonnie', 'pos-stage-l'], ['fredbear', 'pos-stage-r']); }
+                else if (sb === 0) { content = "PALCO"; silhouettes.push(['springbonnie', 'pos-center']); }
+                else if (fb === 0) { content = "PALCO"; silhouettes.push(['fredbear', 'pos-center']); }
                 else content = "PALCO\n(Vazio)";
-            } else if (id === '1B') { 
-                if (sb > 0 && sb < 3) { addSilhouette('springbonnie', 'pos-left'); content = "JANTAR"; }
-                if (fb > 0 && fb < 3) { addSilhouette('fredbear', 'pos-right'); content = "JANTAR"; }
-                if (sb >= 3 && fb >= 3) content = "JANTAR\n(Limpo)";
-            } else if (id === '2A' || id === '2B') { 
-                if (sb >= 3 && sb < 9) {
+            } else if (id === '1B') {
+                if (sb > 0 && sb < 3) silhouettes.push(['springbonnie', 'pos-left']);
+                if (fb > 0 && fb < 3) silhouettes.push(['fredbear', 'pos-right']);
+                content = silhouettes.length ? "JANTAR" : "JANTAR\n(Limpo)";
+            } else if (id === '2A' || id === '2B') {
+                if (sb >= 3 && sb < AT_DOOR) {
                     content = "CORREDOR OESTE";
-                    if (sb >= 6) addSilhouette('springbonnie', 'pos-close'); else addSilhouette('springbonnie', 'pos-center');
-                } else if (sb >= 9) content = "CANTO OESTE\n(NA PORTA!)";
+                    silhouettes.push(['springbonnie', sb >= 6 ? 'pos-close' : 'pos-center']);
+                } else if (sb >= AT_DOOR) content = "CANTO OESTE\n(NA PORTA!)";
                 else content = "CORREDOR OESTE\n(Vazio)";
-            } else if (id === '4A' || id === '4B') { 
-                if (fb >= 3 && fb < 9) {
+            } else if (id === '4A' || id === '4B') {
+                if (fb >= 3 && fb < AT_DOOR) {
                     content = "CORREDOR LESTE";
-                    if (fb >= 6) addSilhouette('fredbear', 'pos-close'); else addSilhouette('fredbear', 'pos-center');
-                } else if (fb >= 9) content = "CANTO LESTE\n(NA PORTA!)";
+                    silhouettes.push(['fredbear', fb >= 6 ? 'pos-close' : 'pos-center']);
+                } else if (fb >= AT_DOOR) content = "CANTO LESTE\n(NA PORTA!)";
                 else content = "CORREDOR LESTE\n(Vazio)";
             }
 
-            if (isDark && (content.includes("Vazio") || content.includes("Limpo"))) {
+            return { content, color, silhouettes, empty: content.includes("Vazio") || content.includes("Limpo") };
+        }
+
+        function renderRoomEnvironment(roomId, layer) {
+            let roomHtml = '';
+            if (roomId === '1A') {
+                roomHtml = `<div class="room-bg r-stage"></div><div class="r-curtain l"></div><div class="r-curtain r"></div><div class="r-stage-floor"></div>`;
+            } else if (roomId === '1B') {
+                roomHtml = `<div class="room-bg r-dining"><div class="r-dining-floor"></div><div class="r-table"></div><div class="r-table"></div><div class="r-table"></div></div>`;
+            } else if (['2A', '2B', '4A', '4B'].includes(roomId)) {
+                roomHtml = `<div class="room-bg r-hall"><div class="r-hall-wall l"></div><div class="r-hall-wall r"></div><div class="r-hall-end"></div></div>`;
+            } else if (roomId === '5') {
+                roomHtml = `<div class="room-bg r-parts"><div class="r-shelf"></div><div class="r-shelf"></div><div class="r-head-prop"></div></div>`;
+            }
+            if (roomHtml) {
+                const roomEl = document.createElement('div');
+                roomEl.style.position = 'absolute'; roomEl.style.width = '100%'; roomEl.style.height = '100%'; roomEl.style.zIndex = '0';
+                roomEl.innerHTML = roomHtml;
+                layer.appendChild(roomEl);
+            }
+        }
+
+        function addSilhouette(type, posClass) {
+            const el = document.createElement('div');
+            el.className = `cam-silhouette cs-${type === 'springbonnie' ? 'spring' : 'fred'} ${posClass}`;
+            const hat = type === 'fredbear' ? '<div class="cs-hat"></div>' : '';
+            el.innerHTML = `<div class="cs-head"><div class="cs-ear l"></div><div class="cs-ear r"></div>${hat}</div><div class="cs-body"></div>`;
+            els.camVisualsLayer.appendChild(el);
+        }
+
+        function updateCamVisuals(id) {
+            if (state.gameOver) return;
+            const scene = describeCam(id);
+            const contentEl = els.camContent;
+
+            // classList.toggle em vez de `className = ...`: antes isso apagava o efeito
+            // 'signal-lost' no mesmo instante em que era aplicado.
+            const isDark = Math.random() > 0.90;
+            els.camFeed.classList.toggle('cam-dark', isDark);
+            contentEl.className = '';
+            contentEl.style.color = scene.color;
+            contentEl.style.opacity = ''; // antes ficava preso em 0.5 depois de uma câmera escura
+
+            els.camVisualsLayer.innerHTML = '';
+            renderRoomEnvironment(id, els.camVisualsLayer);
+            scene.silhouettes.forEach(([type, pos]) => addSilhouette(type, pos));
+
+            let content = scene.content;
+            if (isDark && scene.empty) {
                 if (Math.random() > 0.7) { content = "SINAL INTERROMPIDO..."; contentEl.classList.add('shadow-text'); }
             } else if (isDark) { contentEl.style.opacity = 0.5; }
             contentEl.innerText = content;
@@ -971,11 +1020,8 @@
 
         function triggerCamGlitch() {
             if (state.gameOver) return;
-            const feed = document.getElementById('cam-feed');
-            if (feed) {
-                feed.classList.add('cam-glitch');
-                setTimeout(() => { if(feed) feed.classList.remove('cam-glitch'); }, 200 + Math.random() * 300);
-            }
+            els.camFeed.classList.add('cam-glitch');
+            setTimeout(() => els.camFeed.classList.remove('cam-glitch'), 200 + Math.random() * 300);
         }
 
         setInterval(() => {
@@ -985,97 +1031,116 @@
 
         function updateUsage() {
             let u = 1;
-            if (state.doors.left) u++; if (state.doors.right) u++;
-            if (state.lights.left) u++; if (state.lights.right) u++;
+            if (state.doors.left) u++;
+            if (state.doors.right) u++;
+            if (state.lights.left) u++;
+            if (state.lights.right) u++;
             if (state.monitor) u++;
             state.usage = u;
-            if (els.usage) {
-                els.usage.innerText = "|".repeat(u);
-                els.usage.style.color = u > 3 ? '#e74c3c' : (u > 1 ? '#f1c40f' : '#2ecc71');
-            }
+            els.usage.innerText = "|".repeat(u);
+            els.usage.style.color = u > 3 ? '#e74c3c' : (u > 1 ? '#f1c40f' : '#2ecc71');
+        }
+
+        function updateBattery() {
+            const p = state.power;
+            els.battery.style.width = p + "%";
+            els.battery.style.background = p > 50 ? "#2ecc71" : (p > 20 ? "#f1c40f" : "#e74c3c");
+            els.battery.classList.toggle('battery-low', p <= 20);
         }
 
         function initGameLoops() {
             stopGameLoops();
-            
-            state.gameLoop = setInterval(() => {
-                if (state.gameOver || !state.gameStarted) { stopGameLoops(); return; }
-
-                const drainAmount = 0.035 * state.usage; 
-                state.power -= drainAmount;
-                if (state.power <= 0) { state.power = 0; triggerBlackout(); }
-
-                if (els.battery) {
-                    els.battery.style.width = state.power + "%";
-                    if (state.power > 50) { els.battery.style.background = "#2ecc71"; els.battery.classList.remove('battery-low'); }
-                    else if (state.power > 20) { els.battery.style.background = "#f1c40f"; els.battery.classList.remove('battery-low'); }
-                    else { els.battery.style.background = "#e74c3c"; els.battery.classList.add('battery-low'); }
-                }
-
-                state.time += 0.08; 
-                let hour = 12;
-                if (state.time > 16) hour = 1; if (state.time > 33) hour = 2;
-                if (state.time > 50) hour = 3; if (state.time > 66) hour = 4;
-                if (state.time > 83) hour = 5; if (state.time >= 100) triggerWin();
-                
-                if (els.clock) els.clock.innerText = hour + (hour === 12 ? " AM" : " AM");
-            }, 200); 
-
-            state.aiLoop = setInterval(() => {
-                if (state.gameOver || state.power <= 0 || !state.gameStarted) { stopGameLoops(); return; }
-                moveAnimatronic('springbonnie', 'left');
-                moveAnimatronic('fredbear', 'right');
-            }, 2000); 
+            state.lastTick = performance.now();
+            state.gameLoop = setInterval(gameTick, 200);
+            state.aiLoop = setInterval(aiTick, 2000);
         }
 
-        function moveAnimatronic(name, side) {
+        // Relógio e energia usam o tempo real decorrido. Antes cada tick somava um valor fixo:
+        // com a aba em segundo plano o navegador espaça o setInterval e a noite "travava"
+        // enquanto a IA continuava andando.
+        function gameTick() {
+            if (state.gameOver || !state.gameStarted) { stopGameLoops(); return; }
+
+            const now = performance.now();
+            const dt = Math.min(now - state.lastTick, 1000);
+            state.lastTick = now;
+
+            state.time += (dt / NIGHT_LENGTH_MS) * 100;
+            if (state.time >= 100) { triggerWin(); return; }
+            const hour = Math.floor(state.time / (100 / 6)); // 0..5
+            els.clock.innerText = (hour === 0 ? 12 : hour) + " AM";
+
+            state.power -= POWER_DRAIN_PER_SEC * state.usage * (dt / 1000);
+            if (state.power <= 0) {
+                state.power = 0;
+                updateBattery();
+                triggerBlackout();
+                return;
+            }
+            updateBattery();
+        }
+
+        function aiTick() {
+            if (state.gameOver || state.power <= 0 || !state.gameStarted) { stopGameLoops(); return; }
+            const sceneBefore = state.monitor ? JSON.stringify(describeCam(state.currentCam)) : null;
+
+            moveAnimatronic('springbonnie');
+            moveAnimatronic('fredbear');
+            if (state.gameOver) return;
+
+            refreshDoorView('left');
+            refreshDoorView('right');
+            // Câmera aberta: se alguém entrou/saiu do quadro, atualiza a imagem com um glitch
+            if (state.monitor && JSON.stringify(describeCam(state.currentCam)) !== sceneBefore) {
+                updateCamVisuals(state.currentCam);
+                triggerCamGlitch();
+            }
+        }
+
+        function moveAnimatronic(name) {
             if (state.gameOver) return;
             const anim = state.animatronics[name];
-            
-            let difficultyMod = 0;
-            if (name === 'springbonnie') difficultyMod = 2; 
-            if (name === 'fredbear') { difficultyMod = -1; if (state.monitor) difficultyMod += 8; }
+            const cfg = ANIMATRONICS[name];
+            if (anim.difficulty <= 0) return; // nível 0 = desligado (antes ele andava mesmo assim)
 
-            let roll = Math.random() * 20; 
-            if (roll <= (anim.difficulty + difficultyMod)) {
-                if (anim.location < 10) {
-                    anim.location++;
-                    if (anim.location > 7) {
-                        const office = document.getElementById('office');
-                        if(office && Math.random() > 0.7) {
-                            office.classList.add('flickering-lights');
-                            setTimeout(() => { if(office) office.classList.remove('flickering-lights') }, 200);
-                        }
-                    }
-                } else if (anim.location >= 10) {
-                    if (state.doors[side]) {
-                        const container = document.getElementById('game-container');
-                        if(container) { container.classList.add('shaking'); setTimeout(() => { if(container) container.classList.remove('shaking') }, 300); }
-                        if (name === 'springbonnie') anim.location = 1; else anim.location = 6; 
-                    } else {
-                        if (state.monitor) { triggerJumpscare(name); return; }
-                        anim.location++;
-                        let attackThreshold = 14; 
-                        if (name === 'fredbear') attackThreshold = 15; 
-                        if (anim.location > attackThreshold) triggerJumpscare(name); 
-                    }
+            let chance = anim.difficulty + cfg.moveBonus;
+            if (state.monitor) chance += cfg.monitorBonus;
+            if (Math.random() * 20 > chance) return;
+
+            if (anim.location < DOOR) {
+                anim.location++;
+                if (anim.location > 7 && Math.random() > 0.7) {
+                    els.office.classList.add('flickering-lights');
+                    setTimeout(() => els.office.classList.remove('flickering-lights'), 200);
                 }
+                return;
             }
+
+            // Na porta
+            if (state.doors[cfg.side]) {
+                els.gameContainer.classList.add('shaking');
+                setTimeout(() => els.gameContainer.classList.remove('shaking'), 300);
+                anim.location = cfg.resetTo;
+                return;
+            }
+            if (state.monitor) { triggerJumpscare(name); return; }
+            anim.location++;
+            if (anim.location > cfg.attackAfter) triggerJumpscare(name);
         }
 
         function triggerBlackout() {
             if (state.gameOver) return;
             stopGameLoops();
-            
+
             state.doors.left = false; state.doors.right = false;
             state.lights.left = false; state.lights.right = false;
             state.monitor = false;
-            
-            if(els.office) els.office.style.display = 'none'; 
-            if(els.doorLeft) els.doorLeft.classList.remove('closed');
-            if(els.doorRight) els.doorRight.classList.remove('closed');
-            if(els.monitor) els.monitor.style.display = 'none';
-            
+
+            els.office.style.display = 'none';
+            els.doorLeft.classList.remove('closed');
+            els.doorRight.classList.remove('closed');
+            els.monitor.style.display = 'none';
+
             setTimeout(() => triggerJumpscare('fredbear'), 5000);
         }
 
@@ -1083,34 +1148,26 @@
             if (state.gameOver) return;
             state.gameOver = true;
             stopGameLoops();
+            stopPhoneCall();
 
-            if(els.monitor) els.monitor.style.display = 'none';
-            if(els.office) els.office.style.display = 'none';
+            els.monitor.style.display = 'none';
+            els.office.style.display = 'none';
 
-            const jumpscareEl = els.jumpscare;
             const scareVisual = document.getElementById('scare-visual');
             const scareText = document.getElementById('scare-text');
+            const cfg = ANIMATRONICS[attackerName];
 
-            let color = "#555";
-            let displayName = "UNKNOWN";
-            if (attackerName === 'springbonnie') { color = "#b8860b"; displayName = "SPRINGBONNIE"; } 
-            else if (attackerName === 'fredbear') { color = "#e67e22"; displayName = "FREDBEAR"; }
+            scareVisual.style.background = cfg ? cfg.scareColor : "#555";
+            scareVisual.classList.add('scare-anim');
+            scareText.innerText = cfg ? cfg.displayName : "UNKNOWN";
 
-            if(scareVisual) {
-                scareVisual.style.background = color;
-                scareVisual.classList.add('scare-anim');
-            }
-            if(scareText) scareText.innerText = displayName;
-            
-            if(jumpscareEl) {
-                jumpscareEl.style.display = 'flex';
-                jumpscareEl.style.background = 'black'; 
-            }
+            els.jumpscare.style.display = 'flex';
+            els.jumpscare.style.background = 'black';
 
             setTimeout(() => {
-                if(jumpscareEl) jumpscareEl.style.display = 'none';
-                if(scareVisual) scareVisual.classList.remove('scare-anim');
-                if(els.gameOver) els.gameOver.style.display = 'flex';
+                els.jumpscare.style.display = 'none';
+                scareVisual.classList.remove('scare-anim');
+                els.gameOver.style.display = 'flex';
             }, 2000);
         }
 
@@ -1118,39 +1175,46 @@
             if (state.gameOver) return;
             state.gameOver = true;
             stopGameLoops();
-            
-            if(els.gameContainer) els.gameContainer.style.display = 'none';
-            const endScreen = els.winScreen;
+            stopPhoneCall();
+
+            // Salva já: antes só salvava 6s depois, e fechar a aba na tela das 6 AM perdia o progresso
+            if (!state.isCustomNight) saveUnlockedNight(state.currentNight + 1);
+
+            els.gameContainer.style.display = 'none';
             const endClock = document.getElementById('end-clock');
             const endText = document.getElementById('end-text');
-            
-            if(endScreen) endScreen.style.display = 'flex';
-            
+
+            els.winScreen.style.display = 'flex';
+
             setTimeout(() => {
-                if(endClock) { endClock.innerText = "6:00 AM"; endClock.style.color = "#2ecc71"; }
-                if(endText) { endText.innerText = "Night " + (state.isCustomNight ? "Custom" : state.currentNight) + " Complete"; endText.style.opacity = 1; }
-                
-                setTimeout(() => {
-                    if (!state.isCustomNight && state.currentNight < 5) {
-                        localStorage.setItem('fnaf_origins_night', state.currentNight + 1);
-                    }
-                    location.reload(); 
-                }, 4000);
+                endClock.innerText = "6:00 AM"; endClock.style.color = "#2ecc71";
+                endText.innerText = "Night " + (state.isCustomNight ? "Custom" : state.currentNight) + " Complete"; endText.style.opacity = 1;
+                setTimeout(() => location.reload(), 4000);
             }, 2000);
         }
 
+        // --- TECLADO ---
         window.addEventListener('keydown', (e) => {
-            if (!state.gameStarted) return;
-            if (e.key === 'a' || e.key === 'A') toggleDoor('left');
-            if (e.key === 'd' || e.key === 'D') toggleDoor('right');
-            if (e.key === 's' || e.key === 'S') toggleMonitor();
-            if (e.key === 'q' || e.key === 'Q') toggleLight('left', true);
-            if (e.key === 'e' || e.key === 'E') toggleLight('right', true);
+            if (!state.gameStarted || state.gameOver) return;
+            const key = (e.key || '').toLowerCase();
+            if (key === 'q') { toggleLight('left', true); return; }
+            if (key === 'e') { toggleLight('right', true); return; }
+            if (e.repeat) return; // segurar A/D/S não pode abrir e fechar várias vezes
+            if (key === 'a') toggleDoor('left');
+            if (key === 'd') toggleDoor('right');
+            if (key === 's') toggleMonitor();
         });
 
         window.addEventListener('keyup', (e) => {
-            if (e.key === 'q' || e.key === 'Q') toggleLight('left', false);
-            if (e.key === 'e' || e.key === 'E') toggleLight('right', false);
+            const key = (e.key || '').toLowerCase();
+            if (key === 'q') toggleLight('left', false);
+            if (key === 'e') toggleLight('right', false);
+        });
+
+        // Trocar de janela segurando Q/E: o keyup nunca chega e a luz ficava acesa pra sempre
+        window.addEventListener('blur', () => {
+            toggleLight('left', false);
+            toggleLight('right', false);
         });
 
     </script>
