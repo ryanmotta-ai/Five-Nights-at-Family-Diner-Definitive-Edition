@@ -5,12 +5,14 @@
 
 ---
 
-## Fase 0 — Fundação *(bloqueante: o repo está vazio)*
+## Fase 0 — Fundação
 
-O código descrito no brainstorm (motor Web Audio, `game.js`, telefone, caixinha,
-`loreDocs`) não está neste repositório. **Antes de qualquer lore:**
+O código v3.5 (arquivo único) foi trazido como `index.html` e revisado; veja
+[`CODE-REVIEW.md`](./CODE-REVIEW.md). Ele já tem escritório, 2 portas, luzes,
+câmeras, energia, telefone em texto e save da noite máxima. O que o brainstorm
+descreve além disso (motor Web Audio, caixinha, `loreDocs`) **não** está nele.
 
-- [ ] **Decisão:** trazer o código existente de onde estiver **ou** confirmar reescrita do zero
+- [x] **Decisão:** trazer o código existente de onde estiver **ou** confirmar reescrita do zero → trazido (v3.5)
 - [ ] `index.html` + `style.css` + `game.js` — escritório, 2 portas, luzes, painel de câmeras
 - [ ] Loop de noites 1–6 (+7 oculta), relógio 00:00→06:00, energia
 - [ ] OSD das câmeras com data real por noite (01/11/1983 → 06/11/1983)

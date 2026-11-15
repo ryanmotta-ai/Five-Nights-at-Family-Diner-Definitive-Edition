@@ -8,6 +8,11 @@
 
 ## ⚠️ Estado real do repositório
 
+> **Atualização:** o código v3.5 (arquivo único) agora está no repo como
+> `index.html`, revisado em [`CODE-REVIEW.md`](./CODE-REVIEW.md). Ele **não** tem o
+> motor de áudio, a caixinha nem os `loreDocs`; o resto desta seção continua valendo
+> para essas partes.
+
 Este repositório hoje contém **apenas o README**. O motor de áudio procedural, o
 `game.js` com IA de movimento, o barramento de ambience, o sistema de telefone,
 a caixinha de música e os `loreDocs` citados no brainstorm **não estão neste repo**
